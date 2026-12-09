@@ -40,3 +40,18 @@ replay_pid*
 *.zip
 *.tar.gz
 *.rar
+
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Spring Boot local configuration and secrets
+.env
+application-local.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+
