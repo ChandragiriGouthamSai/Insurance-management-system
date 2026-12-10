@@ -1,9 +1,12 @@
 package com.insurance.insurancemanagementsystem.entity;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+
+import java.util.List;
 
 @Entity
 @Table(name = "customers")
@@ -27,8 +30,19 @@ public class Customer {
 
     private String address;
 
+    @OneToMany(mappedBy = "customer")
+    @JsonIgnore
+    private List<Policy> policies;
+
     public Customer(){
 
+    }
+    public List<Policy> getPolicies() {
+        return policies;
+    }
+
+    public void setPolicies(List<Policy> policies) {
+        this.policies = policies;
     }
 
     public Long getId() {

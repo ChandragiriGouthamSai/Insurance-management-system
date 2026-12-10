@@ -34,5 +34,25 @@ public class CustomerController {
         return customerRepository.findById(id).orElseThrow(() -> new RuntimeException("Customer not found"));
     }
 
+    @PutMapping("/{id}")
+    public Customer updateCustomer(@PathVariable Long id,@Valid @RequestBody Customer customer){
+          Customer existingCustomer=customerRepository.findById(id).orElseThrow(()-> new RuntimeException("Customer already exists"));
+            existingCustomer.setFullName(customer.getFullName());
+            existingCustomer.setEmail(customer.getEmail());
+            existingCustomer.setPhone(customer.getPhone());
+            existingCustomer.setAddress(customer.getAddress());
+        return customerRepository.save(existingCustomer);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteCustomer(@PathVariable Long id){
+        if (id == null){
+            throw new IllegalArgumentException("Id is not available");
+        }
+        Customer customer=customerRepository.findById(id).orElseThrow(()-> new RuntimeException("customer is deleted"));
+        customerRepository.delete(customer);
+
+    }
+
 
 }
