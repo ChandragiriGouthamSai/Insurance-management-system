@@ -15,7 +15,7 @@ public class Policy {
     @Column(name ="policy_number",nullable = false,unique = true)
     private String policyNumber;
 
-    @Column(name ="policy_type",nullable = false,unique = true)
+    @Column(name ="policy_type",nullable = false)
     private String policyType;
 
     @Column(name ="premium_amount",nullable = false)
