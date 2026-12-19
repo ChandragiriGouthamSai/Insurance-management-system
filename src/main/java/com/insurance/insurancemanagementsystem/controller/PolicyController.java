@@ -5,6 +5,8 @@ import com.insurance.insurancemanagementsystem.dto.PolicyRequestDTO;
 import com.insurance.insurancemanagementsystem.dto.PolicyResponseDTO;
 import com.insurance.insurancemanagementsystem.service.PolicyService;
 
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,7 +23,9 @@ public class PolicyController {
 
     // Create Policy
     @PostMapping
-    public PolicyResponseDTO createPolicy(@RequestBody PolicyRequestDTO dto) {
+    @ResponseStatus(HttpStatus.CREATED)
+    public PolicyResponseDTO createPolicy(
+            @Valid @RequestBody PolicyRequestDTO dto) {
         return policyService.savePolicy(dto);
     }
 
@@ -40,7 +44,7 @@ public class PolicyController {
     // Update Policy
     @PutMapping("/{id}")
     public PolicyResponseDTO updatePolicy(
-            @PathVariable Long id,
+            @PathVariable Long id,@Valid
             @RequestBody PolicyRequestDTO dto) {
         return policyService.updatePolicy(id, dto);
     }
